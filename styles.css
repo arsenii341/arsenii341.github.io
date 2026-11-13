@@ -150,3 +150,13 @@ a:focus-visible,button:focus-visible,.music-panel button:focus-visible,.music-se
 @media(max-width:700px){.background-play{bottom:82px;max-width:calc(100vw - 40px)}}
 
 @media(max-width:767px){.intro br{display:none}}
+/* Home navigation shares the spacing of the contact buttons. */
+:root{--home-control-gap:8px}
+.home .navigation{display:flex;flex-direction:column;align-items:flex-end}
+.home .music{position:relative;margin-top:var(--home-control-gap)}
+@media(max-width:767px){.home .music{position:relative;top:auto;right:auto;margin-top:var(--home-control-gap)}}
+/* On the home screen, keep the playing notes beside the launcher. */
+.home .music-toggle>.music-icon-notes{inset:auto;right:calc(100% + 5px);top:0;width:30px;height:42px}
+.home .music-toggle>.music-icon-notes>span:nth-child(1){left:5px;right:auto;top:5px}
+.home .music-toggle>.music-icon-notes>span:nth-child(2){left:15px;right:auto;top:16px}
+.home .music-toggle>.music-icon-notes>span:nth-child(3){left:5px;right:auto;top:28px}

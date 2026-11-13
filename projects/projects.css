@@ -39,3 +39,5 @@ footer{font:14px Victor,monospace;display:flex;justify-content:space-between;pad
 
 /* Reserve space above the fixed music launcher and tighten the six project rows. */
 @media(max-width:700px){.index{padding-bottom:64px}.project-list{max-height:none}}
+/* Leave room for the music control at the same position as on the home page. */
+@media(max-width:700px){footer{padding-right:calc(6.25vw + 54px)}}

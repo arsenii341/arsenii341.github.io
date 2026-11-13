@@ -2,7 +2,7 @@
   const embedded = window.parent !== window;
   if (!embedded) {
     const route = location.pathname + location.search + location.hash;
-    location.replace('/app/?route=' + encodeURIComponent(route));
+    location.replace('/app/?v=20261113-loader&route=' + encodeURIComponent(route));
     return;
   }
 

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><script src="/site-gateway.js?v=20261010-history-player-v1"></script>
+<head><script src="/site-gateway.js?v=20261113-loader-background"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
@@ -10,7 +10,8 @@
   <link rel="preload" href="assets/geologica.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/victor-mono-ru-thin.ttf" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://w.soundcloud.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261010-projects-button-smaller-text">
+  <link rel="stylesheet" href="styles.css?v=20261113-home-controls-v2">
+  <link rel="stylesheet" href="cv.css?v=20261113-mobile-tools-v20">
 </head>
 <body>
   <div class="backdrop" aria-hidden="true">
@@ -52,12 +53,37 @@
     <footer class="footer">
       <p class="intro">Мультидисциплинарный графический дизайнер.<br> Санкт-Петербург, Россия.</p>
       <div class="contacts">
-        <a href="https://drive.google.com/file/d/1gx_cNU5LL6tCmtIoaoxXUwQyFbfhgTPP/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
-        <a href="https://t.me/Arsenii340" target="_blank" rel="noopener noreferrer">Tg</a>
+        <button class="cv-open contact-icon" type="button" aria-label="Открыть резюме" aria-haspopup="dialog" aria-controls="cv-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20v-1.6a6.5 6.5 0 0 1 13 0V20"/></svg></button>
+        <a class="contact-icon" href="https://t.me/Arsenii340" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6.4 2.1 2 6.7 3.2-4 3.8 2.7L21 4Z"/><path d="m9.4 13.3 7.3-5-5.3 6.1v5.6"/></svg></a>
         <span>2026</span>
       </div>
     </footer>
   </main>
+  <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-title">
+    <div class="cv-card">
+      <header class="cv-top"><span>РЕЗЮМЕ / 2026</span><button class="cv-close" type="button" aria-label="Закрыть резюме">×</button></header>
+      <div class="cv-grid">
+        <div class="cv-content">
+          <div class="cv-heading"><h2 id="cv-title">Арсений<br>Осипчук</h2><p class="cv-character-class"><strong>Мультидисциплинарный дизайнер</strong></p></div>
+          <section class="cv-section"><div class="cv-section-title"><h3>Опыт</h3></div>
+            <article class="cv-job"><div class="cv-job-heading"><h4>МК Элит</h4><time>01.25 — 07.25</time></div></article>
+            <article class="cv-job"><div class="cv-job-heading"><h4>Rikki</h4><time>10.24 — 01.25</time></div></article>
+            <article class="cv-job"><div class="cv-job-heading"><h4>AIO</h4><time>10.23 — 10.24</time></div></article>
+          </section>
+          <section class="cv-section cv-clients"><div class="cv-section-title"><h3>Сотрудничество с компаниями</h3></div><ul class="cv-medals" aria-label="Компании, с которыми я работал"><li class="cv-medal" aria-label="Газпром" title="Газпром"><span class="cv-medal-mark"><img src="assets/cv-brands/gazprom.svg?v=20261113-full-mark-v4" alt=""></span></li><li class="cv-medal" aria-label="Пятёрочка" title="Пятёрочка"><span class="cv-medal-mark"><img src="assets/cv-brands/pyaterochka.svg" alt=""></span></li><li class="cv-medal" aria-label="Мега" title="Мега"><span class="cv-medal-mark"><img src="assets/cv-brands/mega.svg?v=2" alt=""></span></li><li class="cv-medal" aria-label="Газинформсервис" title="Газинформсервис"><span class="cv-medal-mark"><img src="assets/cv-brands/gis.svg" alt=""></span></li><li class="cv-medal" aria-label="МТС" title="МТС"><span class="cv-medal-mark"><img src="assets/cv-brands/mts.svg?v=20261113-company-marks-v3" alt=""></span></li></ul></section>
+          <section class="cv-section cv-tools"><div class="cv-section-title"><h3>Инструменты</h3></div><div class="cv-skills"><ul class="cv-tool-list"><li>Photoshop</li><li>InDesign</li><li>Illustrator</li><li>After Effects</li><li>Lightroom</li><li>Figma</li><li>Cinema 4D</li></ul></div></section>
+        </div>
+        <aside class="cv-right">
+          <div class="cv-portrait" aria-label="Персонаж Арсения">
+            <div class="cv-accessories" role="group" aria-label="Аксессуары персонажа"><button type="button" data-accessory="glasses" aria-label="Надеть очки" aria-pressed="false"><svg viewBox="0 0 32 18" aria-hidden="true" focusable="false"><path d="M2 5.5h2.5m23 0H30M4.5 5.5c0-1.1.9-2 2-2h5.3c1.6 0 2.7 1.2 2.7 2.7v2.1a4.3 4.3 0 0 1-4.3 4.3H8.8a4.3 4.3 0 0 1-4.3-4.3zm23 0c0-1.1-.9-2-2-2h-5.3c-1.6 0-2.7 1.2-2.7 2.7v2.1a4.3 4.3 0 0 0 4.3 4.3h1.4a4.3 4.3 0 0 0 4.3-4.3zM14.5 6.5c.8-1.1 2.2-1.1 3 0"/></svg></button></div>
+            <div class="cv-avatar-stage"><div class="cv-avatar-art"><img src="assets/character-buzz/cv-front-transparent-v3.png" alt="Иллюстрация Арсения в чёрном худи"><img class="cv-avatar-glasses" src="assets/character-buzz/cv-front-glasses-transparent-v3.png" alt="" aria-hidden="true" hidden></div></div>
+          </div>
+          <section class="cv-section cv-levels"><div class="cv-section-title"><h3>Направления</h3></div><div class="cv-level-list"><div style="--level:90%"><span>Графический дизайн</span><span>90%</span><i aria-hidden="true"><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-empty"></b><b class="is-empty"></b></i></div><div style="--level:85%"><span>Брендинг</span><span>85%</span><i aria-hidden="true"><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b></i></div><div style="--level:77%"><span>Веб-дизайн</span><span>77%</span><i aria-hidden="true"><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-partial" style="--fill:40%"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b></i></div><div style="--level:60%"><span>Моушен</span><span>60%</span><i aria-hidden="true"><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b></i></div><div style="--level:65%"><span>3D</span><span>65%</span><i aria-hidden="true"><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b></i></div><div style="--level:75%"><span>ИИ</span><span>75%</span><i aria-hidden="true"><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-filled"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b><b class="is-empty"></b></i></div></div></section>
+        </aside>
+      </div>
+    </div>
+  </dialog>
   <script src="script.js?v=20261009-ru"></script>
+  <script src="cv.js?v=20261113-mobile-tools-v11"></script>
 </body>
 </html>

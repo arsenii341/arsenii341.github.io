@@ -1,0 +1,27 @@
+.vaz-book{grid-column:1/-1;min-width:0;margin:0 0 36px;outline:none}
+.vaz-book-stage{width:100%;aspect-ratio:839.056/595.276;position:relative;perspective:1800px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.vaz-book-page,.vaz-book-leaf,.vaz-book-face{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+.vaz-book-left{left:0}.vaz-book-right{right:0}
+.vaz-book-stage img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.vaz-book-page img[hidden]{display:none}
+.vaz-book-page:has(img:not([hidden])){box-shadow:none}
+.vaz-book-leaf{left:50%;width:50%;overflow:visible;transform-origin:left center;transform-style:preserve-3d;display:none;z-index:2}
+.vaz-book-leaf.is-turning{display:block}
+.vaz-book-face{inset:0;width:100%;height:100%;backface-visibility:hidden;background:#fff;box-shadow:0 5px 20px #0005}
+.vaz-book-back{transform:rotateY(180deg)}
+.vaz-book-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;margin-top:14px;font:400 13px/1.3 Victor,monospace;color:#aaa}
+.vaz-book-controls button{border:0;background:none;color:#f4f4ef;font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:4px 2px}
+.vaz-book-controls button:hover{color:#929292}.vaz-book-controls button:disabled{opacity:.3;cursor:default}.vaz-book-controls button:focus-visible,.vaz-book:focus-visible{outline:2px solid #929292;outline-offset:4px}
+.vaz-book-caption{color:#f4f4ef}.vaz-book-hint{font:400 11px/1.4 Victor,monospace;color:#929292;margin:7px 0 0}
+@media(max-width:700px){.vaz-book{margin-bottom:24px}.vaz-book-controls{gap:10px;font-size:11px}.vaz-book-controls button{font-size:20px}.vaz-book-hint{font-size:10px}}
+
+.vaz-book-curl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.vaz-book-curl[hidden]{display:none}
+
+/* Keep a closed cover centred inside the same area as the open spread. */
+.vaz-book-pages{position:absolute;inset:0;transform:translateX(-25%)}
+
+@media(max-width:700px){
+ .vaz-book-controls{grid-template-columns:minmax(0,1fr) auto}
+ .vaz-book-controls button{display:none}
+}

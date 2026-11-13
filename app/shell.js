@@ -47,6 +47,7 @@ function activateRoute(data) {
   document.body.classList.toggle('is-home', home);
   document.body.classList.toggle('is-collection', pathname.startsWith('/collection/'));
   document.body.classList.remove('collection-detail');
+  document.body.classList.remove('cv-active');
   if (!home && typeof window.setMusicOpen === 'function' &&
       !document.querySelector('#music-panel').hidden) window.setMusicOpen(false);
   if ((!home || matchMedia('(max-width:767px)').matches) && typeof window.collapseMusicWidget === 'function') window.collapseMusicWidget();
@@ -67,7 +68,10 @@ addEventListener('message', event => {
     return;
   }
   if (pendingRoute !== null) return;
-  if (data.type === 'portfolio-collection-view') {
+  if (data.type === 'portfolio-cv-visibility') {
+    document.body.classList.toggle('cv-active', Boolean(data.visible));
+    if (data.visible && typeof window.dismissMusicPanels === 'function') window.dismissMusicPanels();
+  } else if (data.type === 'portfolio-collection-view') {
     document.body.classList.toggle('collection-detail', data.open);
     document.body.style.setProperty('--collection-music-top', data.top + 'px');
     document.body.style.setProperty('--collection-music-right', data.right + 'px');
