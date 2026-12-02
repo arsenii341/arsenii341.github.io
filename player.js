@@ -8,7 +8,7 @@ const miniSeek = document.querySelector('.mini-seek');
 const miniElapsed = document.querySelector('.mini-elapsed');
 const miniDuration = document.querySelector('.mini-duration');
 const tracks = [
-  { title: 'РИСКИ', artist: 'CAPTOWN, Truwer, Экси, Niman', id: '2415667461', url: 'https://soundcloud.com/truwer/riski' },
+  { title: 'Омут', artist: 'Полка, YASMI', id: '2329221260', url: 'https://soundcloud.com/yasmi-166296910/omut-feat-polka' },
   { title: 'Prayer (Act I & II) (Live)', artist: 'Denis Stelmakh', id: '1481562910', url: 'https://soundcloud.com/denisstelmakh/1-prayer-act-i-ii-live' },
   { title: 'Проверь мой плэя', artist: 'YASMI', id: '1628015703', url: 'https://soundcloud.com/traphata/yasmi-prover-moy-pleya' },
   { title: 'Думай и богатей', artist: 'YASMI', id: '2411554623', url: 'https://soundcloud.com/yasmi-166296910/dumai-i-bogatei' },
