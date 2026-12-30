@@ -42,7 +42,7 @@
 .shirt-footer .shirt-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shirt-footer .shirt-navigation-start,.shirt-footer .shirt-navigation-end{font-size:13px;color:#aaa}
 @media(max-width:700px){
- .t-shirts-page main{padding-bottom:54px}
+ .t-shirts-page main{padding-bottom:max(18px,env(safe-area-inset-bottom))}
  .t-shirts-page .gallery{left:auto;right:auto}
  .t-shirts-page h1{font-size:min(clamp(38px,10.5vw,48px),18cqw)}
  .turntable-controls{padding-top:8px}
@@ -56,8 +56,14 @@
 .shirt-set{position:absolute;inset:0}
 .shirt-set[hidden]{display:none}
 .turntable-stage{touch-action:pan-y}
+.shirt-stage-arrow{display:none}
 @media(max-width:700px){
- .shirt-footer{margin-right:50px;gap:4px;grid-template-columns:minmax(0,1fr) auto auto}
+ .shirt-stage-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;background:none;color:#f4f4ef;font:20px/1 Victor,monospace}
+ .shirt-stage-arrow[data-shirt-prev]{left:0}
+ .shirt-stage-arrow[data-shirt-next]{right:0}
+}
+@media(max-width:700px){
+ .shirt-footer{margin-right:0;gap:4px;grid-template-columns:minmax(0,1fr) auto auto}
  .shirt-footer .turntable-controls button[data-turn-pause]{width:34px;min-width:34px;height:42px}
  .shirt-footer .turntable-views button{min-width:42px;padding:8px 4px;font-size:10px}
  .shirt-footer .shirt-navigation button{width:20px}

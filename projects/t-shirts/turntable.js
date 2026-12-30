@@ -48,14 +48,14 @@
   counter.setAttribute('aria-label',`Футболка ${shirt+1} из ${sets.length}`);
   switching=false;show(current);playing=true;schedule();
  }
- viewer.querySelector('[data-shirt-prev]').addEventListener('click',()=>changeShirt(-1));
- viewer.querySelector('[data-shirt-next]').addEventListener('click',()=>changeShirt(1));
+ viewer.querySelectorAll('[data-shirt-prev]').forEach(button=>button.addEventListener('click',()=>changeShirt(-1)));
+ viewer.querySelectorAll('[data-shirt-next]').forEach(button=>button.addEventListener('click',()=>changeShirt(1)));
  pause.addEventListener('click',()=>{playing=!playing;schedule()});
  function select(index){if(switching)return;playing=false;show(index);markView(index);schedule()}
  front.addEventListener('click',()=>select(0));
  back.addEventListener('click',()=>select(3));
  let gesture=null;
- stage.addEventListener('pointerdown',event=>{if(!event.isPrimary||event.button!==0)return;gesture={x:event.clientX,y:event.clientY,id:event.pointerId};stage.setPointerCapture(event.pointerId)});
+ stage.addEventListener('pointerdown',event=>{if(event.target.closest('button')||!event.isPrimary||event.button!==0)return;gesture={x:event.clientX,y:event.clientY,id:event.pointerId};stage.setPointerCapture(event.pointerId)});
  stage.addEventListener('pointerup',event=>{if(!gesture||gesture.id!==event.pointerId)return;const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)changeShirt(dx<0?1:-1)});
  stage.addEventListener('pointercancel',()=>gesture=null);
  stage.addEventListener('dragstart',event=>event.preventDefault());

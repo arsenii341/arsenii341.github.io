@@ -374,6 +374,7 @@ function collapseMusicWidget() {
   if (!panel.hidden) setMusicOpen(false);
   miniPlayer.hidden = true;
   miniReopen.hidden = document.body.classList.contains('is-home');
+  miniReopen.setAttribute('aria-expanded', 'false');
 }
 function dismissMusicPanels() {
   if (!panel.hidden) setMusicOpen(false);
@@ -404,10 +405,16 @@ document.querySelector('.music-close').addEventListener('click', () => setMusicO
 document.querySelector('.mini-close').addEventListener('click', () => {
   miniPlayer.hidden = true;
   miniReopen.hidden = false;
+  miniReopen.setAttribute('aria-expanded', 'false');
 });
 miniReopen.addEventListener('click', () => {
+  if (!miniPlayer.hidden) {
+    collapseMusicWidget();
+    return;
+  }
   miniPlayer.hidden = false;
-  miniReopen.hidden = true;
+  miniReopen.hidden = !matchMedia('(max-width:767px)').matches;
+  miniReopen.setAttribute('aria-expanded', 'true');
   quickPlay.focus();
 });
 document.addEventListener('keydown', event => {

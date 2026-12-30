@@ -33,14 +33,15 @@
       const scale = Math.min(1, limit / imageWidth);
       return { width: imageWidth * scale, height: imageHeight * scale };
     }
-    // Use the same width as IDEM's horizontal slides for every VAZ spread.
+    // Keep horizontal VAZ mockups aligned with IDEM; portrait images retain their height limit.
     const idemHorizontal = loaded.find(img => img.getAttribute('src').includes('/idem/02.webp'));
     const vazWidth = idemHorizontal ? dimensions(idemHorizontal).width : null;
     loaded.forEach(img => {
       const size = dimensions(img);
-      if (vazWidth !== null && img.getAttribute('src').includes('/vaz-2103/')) {
-        size.width = vazWidth;
-        size.height = vazWidth * img.naturalHeight / img.naturalWidth;
+      if (vazWidth !== null && img.getAttribute('src').includes('/vaz-2103/') && img.naturalWidth >= img.naturalHeight) {
+        const scale = Math.min(1, vazWidth / size.width);
+        size.width *= scale;
+        size.height *= scale;
       }
       img.style.setProperty('--preview-width', `${size.width}px`);
       img.style.setProperty('--preview-height', `${size.height}px`);

@@ -15,18 +15,25 @@ function cleanRoute(route) {
   const url = new URL(route, location.origin);
   if (url.origin !== location.origin || url.pathname.startsWith('/app/')) return '/';
   url.searchParams.delete('embedded');
+  url.searchParams.delete('__sitev');
   return url.pathname + url.search + url.hash;
 }
 
 function embeddedRoute(route) {
   const url = new URL(cleanRoute(route), location.origin);
   url.searchParams.set('embedded', '1');
+  url.searchParams.set('__sitev', '202612-home-return-fix');
   return url.pathname + url.search + url.hash;
 }
 
 function showRoute(route, historyMode = 'push') {
   const target = cleanRoute(route);
   pendingRoute = target;
+  const pathname = new URL(target, location.origin).pathname;
+  if (pathname === '/' || pathname === '/index.html') {
+    document.body.classList.add('is-home');
+    if (typeof window.collapseMusicWidget === 'function') window.collapseMusicWidget();
+  }
   if (historyMode === 'push') history.pushState({ portfolioRoute: target }, '', target);
   if (historyMode === 'replace') history.replaceState({ portfolioRoute: target }, '', target);
   // The shell owns navigation history; frame loads must not add extra Back steps.

@@ -21,7 +21,7 @@
   .backdrop{position:absolute;top:var(--mobile-header);bottom:0;background-color:#000}
   body{position:relative}
   .backdrop video{object-position:center center}
-  .footer{flex:1;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:5.625vw var(--edge) max(var(--edge),env(safe-area-inset-bottom));gap:40px}
+  .footer{flex:1;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:max(var(--edge),env(safe-area-inset-bottom)) var(--edge);gap:40px}
   .intro{max-width:none;font-size:var(--text);line-height:1.15;letter-spacing:-.025em}
   .intro br{display:block}
   .contacts{text-align:left;font-size:var(--text);line-height:1.55}
@@ -33,12 +33,14 @@
 
 /* Compact, source-independent music panel. */
 .music-panel{position:absolute;right:0;top:48px;z-index:10;width:min(400px,calc(100vw - 2 * var(--edge)));max-height:calc(100dvh - 210px);overflow:hidden;padding:20px;background:#101010;border:1px solid #454545;text-align:left;color:#f5f5f5;font:400 14px/1.5 'Victor Mono',monospace}
+.music-panel:not([hidden]){padding-top:28px}
 .music-panel[hidden]{display:none}
 .music-panel button{font:inherit;cursor:pointer;transition:none}
 .music-panel button:focus-visible{outline:1px solid #fff;outline-offset:2px}
-.music-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.music-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
 .music-panel h2{font:600 30px/1.15 Geologica,sans-serif;letter-spacing:-.03em;margin:0}
-.music-panel .music-close{font:100 28px/1 Geologica,sans-serif;border:0;background:none;color:#aaa;width:32px;height:32px;padding:0;margin-right:-7px}
+.music-updated{margin:4px 0 0;color:#888;font:400 11px/1.3 'Victor Mono',monospace}
+.music-panel .music-close{position:absolute;top:20px;right:20px;font:100 28px/1 Geologica,sans-serif;border:0;background:none;color:#aaa;width:32px;height:32px;padding:0}
 .music-close:hover{color:#fff}
 .music-title{font:500 22px/1.25 Geologica,sans-serif;letter-spacing:-.02em;margin:0 0 6px;min-height:28px;display:flex;align-items:flex-end}
 .music-artist{color:#aaa;font-size:13px;margin:0;min-height:20px}
@@ -58,7 +60,7 @@
 .music-track-text{display:flex;flex-direction:column;gap:2px}
 .music-track-artist{font-size:12px;color:#aaa}
 .music-note{font-size:12px;color:#999;margin:12px 0 0}
-@media(max-width:767px){.music-panel{padding:20px;max-height:65dvh;top:48px}.music-panel h2{font-size:28px}}
+@media(max-width:767px){.music-panel{padding:20px;max-height:65dvh;top:48px}.music-panel:not([hidden]){padding-top:28px}.music-panel h2{font-size:28px}}
 
 .music-playback-meta{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px}
 .music-playback-meta .music-note{margin:0}
@@ -86,8 +88,10 @@
 /* The character rises from the lower-right edge without covering track names. */
 .music-panel:not([hidden]){display:flex;flex-direction:column;overflow:hidden;max-height:none}
 .music-panel .music-track-list{overflow:visible;min-height:0;flex:none}
-.music-panel-heading{margin-bottom:20px}
+.music-panel-heading{margin-bottom:28px}
 .music-selection{min-height:62px}
+.music-panel-heading{padding-right:32px}
+.music-panel-heading>div,.music-selection{position:relative;top:8px}
 .music-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .music-timeline{margin-top:12px}
 .music-transport{padding:6px 0 8px}
@@ -153,10 +157,11 @@ a:focus-visible,button:focus-visible,.music-panel button:focus-visible,.music-se
 /* Home navigation shares the spacing of the contact buttons. */
 :root{--home-control-gap:8px}
 .home .navigation{display:flex;flex-direction:column;align-items:flex-end}
+@media(min-width:768px){.home .navigation{padding-top:calc((clamp(47.52px,6.4453125vw,132px) - 42px) / 2 + clamp(3.375px,.4577637vw,9.375px))}}
 .home .music{position:relative;margin-top:var(--home-control-gap)}
 @media(max-width:767px){.home .music{position:relative;top:auto;right:auto;margin-top:var(--home-control-gap)}}
-/* On the home screen, keep the playing notes beside the launcher. */
-.home .music-toggle>.music-icon-notes{inset:auto;right:calc(100% + 5px);top:0;width:30px;height:42px}
-.home .music-toggle>.music-icon-notes>span:nth-child(1){left:5px;right:auto;top:5px}
-.home .music-toggle>.music-icon-notes>span:nth-child(2){left:15px;right:auto;top:16px}
-.home .music-toggle>.music-icon-notes>span:nth-child(3){left:5px;right:auto;top:28px}
+
+/* Keep the home player halfway between navigation and the profile button. */
+.home .music{position:fixed;top:calc(var(--home-music-center,50%) - 21px);right:var(--edge);margin:0;z-index:8}
+.home .music-panel{position:fixed;top:var(--home-music-center,50%);right:calc(var(--edge) + 52px);width:min(400px,calc(100vw - 2 * var(--edge) - 52px));transform:translateY(-50%);max-height:calc(100dvh - 2 * var(--edge))}
+@media(max-width:767px){.home .music{position:absolute;top:auto;right:var(--edge);bottom:var(--home-control-gap);margin:0}.home .music-panel:not([hidden]){top:auto;left:50%;right:auto;width:calc(100vw - 2 * var(--edge));transform:translateX(-50%);max-height:calc(100dvh - 180px)}}

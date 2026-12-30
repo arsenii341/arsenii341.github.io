@@ -55,11 +55,17 @@
 
 /* Match the project pages: muted mono labels and light mono content. */
 @font-face{font-family:'CV Victor';src:url('assets/victor-mono-ru-thin.ttf') format('truetype');font-weight:100 400;font-display:swap}
-.cv-dialog{font-family:'CV Victor',monospace;font-weight:400;color:#f4f4ef}
+.cv-dialog{font-family:'CV Victor',monospace;font-weight:400;color:#fff}
 .cv-section-title h3{font:400 12px/1.4 'CV Victor',monospace;letter-spacing:.04em;text-transform:uppercase;color:#aaa}
-.cv-job h4,.cv-job time,.cv-projects p,.cv-skills p,.cv-level-list>div{font-family:'CV Victor',monospace;font-weight:400;color:#f4f4ef}
+.cv-section-title .cv-experience-total{font:400 11px/1.4 'CV Victor',monospace;letter-spacing:normal;color:#aaa;white-space:nowrap;text-align:right;transform:translateX(.2em)}
+.cv-section-title{border-bottom:0;padding-bottom:0;margin-bottom:5px}
+@media(max-width:767px){.cv-section-title{padding-bottom:0;margin-bottom:4px}}
+.cv-job h4,.cv-job time,.cv-projects p,.cv-skills p,.cv-level-list>div{font-family:'CV Victor',monospace;font-weight:400;color:#fff}
+.cv-job h4{font-weight:500;-webkit-text-stroke:.15px currentColor}
+.cv-content>.cv-section:last-child,.cv-right>.cv-section:last-child{margin-bottom:0}
+@media(min-width:768px){.cv-card{padding-bottom:24px}}
 .cv-skills>p{margin:0;line-height:1.5}
-@media(max-width:767px){.cv-section-title h3{font-size:10px}.cv-job h4{font-size:13px}}
+@media(max-width:767px){.cv-section-title h3{font-size:10px}.cv-section-title .cv-experience-total{font-size:9px}.cv-job h4{font-size:13px}}
 
 .cv-level-list{display:grid;grid-template-columns:1fr;gap:7px}
 .cv-level-list>div{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:12px;line-height:1.2}
@@ -69,7 +75,7 @@
 /* Twenty equal squares, one per five percent. */
 .cv-level-list i{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(2px, .28vw, 4px);height:auto;background:none;-webkit-mask-image:none;mask-image:none}
 .cv-level-list i b{display:block;width:100%;aspect-ratio:1;background:#3b3b3b}
-.cv-level-list i b.is-filled{background:#f4f4ef}
+.cv-level-list i b.is-filled{background:#999}
 .cv-accessories button[data-accessory="glasses"]{width:32px;height:28px;display:grid;place-items:center;padding:5px;color:#eee}
 .cv-accessories button[data-accessory="glasses"][aria-pressed="true"]{color:#111}
 .cv-accessories button[data-accessory="glasses"] svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -128,7 +134,7 @@
 @media(max-width:767px){.cv-character-class{font-size:clamp(8px,2.3vw,10px)}}
 @media(max-width:767px){.cv-accessories button[data-accessory="glasses"] svg{width:16px;height:16px}}
 
-.cv-level-list i b.is-partial{background:linear-gradient(to right,#f4f4ef 0 var(--fill),#3b3b3b var(--fill) 100%)}
+.cv-level-list i b.is-partial{background:linear-gradient(to right,#999 0 var(--fill),#3b3b3b var(--fill) 100%)}
 /* Match the mobile spacing between the upper project and music buttons. */
 @media(max-width:767px){.contacts{row-gap:max(0px,calc(22.8vw - 84px))}}
 @media(max-width:767px){.contacts{row-gap:var(--home-control-gap,8px)}}
@@ -141,7 +147,7 @@
 @media(min-width:768px){
  .cv-dialog{width:min(760px,calc(100vw - 48px))}
  .cv-grid{gap:32px}
- .cv-portrait{width:min(100%,300px);justify-self:center}
+ .cv-portrait{width:100%;justify-self:stretch}
  .cv-heading h2{font-size:clamp(34px,3.4vw,47px)}
  .cv-section{margin-bottom:18px}
  .cv-right{gap:12px}
@@ -152,6 +158,9 @@
 /* Company marks share the same subtle panel as the designer label. */
 .cv-medal{box-sizing:border-box;border:1px solid #555;background:#101010}
 .cv-medal-mark img,.cv-medal-mark svg{width:55%;height:55%}
+.cv-medal-mark img,.cv-medal-mark svg{filter:brightness(.667)}
+.cv-top .cv-close{width:32px;height:32px;padding:0;border:0;background:none;color:#aaa;font:100 28px/1 Geologica,sans-serif;margin-right:-7px}
+.cv-top .cv-close:hover{color:#929292}
 .cv-medal[aria-label="Газпром"] .cv-medal-mark img{width:57%;height:57%;transform:translateY(-2px)}
 .cv-medal[aria-label="Пятёрочка"] .cv-medal-mark img{width:53%;height:53%}
 .cv-medal[aria-label="Мега"] .cv-medal-mark img{width:83%;height:57%}

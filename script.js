@@ -1,4 +1,23 @@
 (() => {
+  const home = document.querySelector('.home');
+  const projects = document.querySelector('.projects-button');
+  const profile = document.querySelector('.cv-open');
+  if (home && projects && profile) {
+    const positionMusic = () => {
+      const top = projects.getBoundingClientRect();
+      const bottom = profile.getBoundingClientRect();
+      home.style.setProperty('--home-music-center', `${(top.top + top.height / 2 + bottom.top + bottom.height / 2) / 2}px`);
+    };
+    positionMusic();
+    addEventListener('resize', positionMusic);
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(positionMusic);
+      observer.observe(home);
+      observer.observe(projects);
+      observer.observe(profile);
+    }
+    document.fonts?.ready.then(positionMusic);
+  }
   const video = document.querySelector('#background');
   if (!video) return;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
