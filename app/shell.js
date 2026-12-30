@@ -22,7 +22,7 @@ function cleanRoute(route) {
 function embeddedRoute(route) {
   const url = new URL(cleanRoute(route), location.origin);
   url.searchParams.set('embedded', '1');
-  url.searchParams.set('__sitev', '202612-mobile-fixes');
+  url.searchParams.set('__sitev', '202612-sphere-transition');
   return url.pathname + url.search + url.hash;
 }
 

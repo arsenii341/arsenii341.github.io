@@ -5,6 +5,8 @@ const $=s=>document.querySelector(s), stage=$('#stage'), detail=$('#detail');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let current=-1,poseStep=0,paused=reduce.matches,lastFocus=null,scene,camera,renderer,avatar,frame=0,poseTimer=null,speechLayoutDirty=true;
 let yaw=.35,pitch=.12,drag=null,hover=-1,previous=0;
+let mobileSceneOffsetY=0;
+let sphereTransition=false,detailTransition=null;
 const cards=[], ray=new T.Raycaster(),pointer=new T.Vector2(),destination=new T.Vector3();
 // Use projected artwork bounds to fold the subtitle only when space is occupied.
 const subtitle=$('.page-title p');
@@ -43,11 +45,12 @@ function setPose(index){
 function positionGuide(){
  const guide=$('#guide-image');
  if(innerWidth<700){guide.removeAttribute('style');return}
- const foot=avatar.root.position.clone().project(camera);
- const depth=avatar.root.position.clone().applyMatrix4(camera.matrixWorldInverse);
+ const foot=destination.clone().project(camera);
+ const depth=destination.clone().applyMatrix4(camera.matrixWorldInverse);
  const pixels=innerHeight/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*(-depth.z));
- const height=3*avatar.root.scale.y*pixels;
- guide.style.width=`${2*avatar.root.scale.x*pixels}px`;
+ const detailScale=.97*1.1;
+ const height=3*detailScale*pixels;
+ guide.style.width=`${2*detailScale*pixels}px`;
  guide.style.height=`${height}px`;
  guide.style.left=`${(foot.x+1)*innerWidth/2}px`;
  guide.style.top=`${(1-foot.y)*innerHeight/2+(innerWidth<700?0:height-3*originalDetailScale*pixels)}px`;
@@ -79,7 +82,7 @@ function orbitFrames(from,to){
  });
 }
 async function switchWork(direction){
- if(current<0||workAnimation)return;
+ if(current<0||workAnimation||detailTransition)return;
  const next=(current+direction+works.length)%works.length;
  const change=++workChange;
  const image=new Image();image.src=works[next].image;
@@ -115,7 +118,7 @@ function positionSpeechTail(){
   return;
  }
  camera.updateMatrixWorld();
- const head=avatar.root.position.clone();
+ const head=destination.clone();
  // Keep the connector tip fixed while the displayed character grows.
  head.y+=2.98*originalDetailScale;
  head.project(camera);
@@ -129,9 +132,61 @@ function updateSpeech(){
  $('#speech-text').textContent=works[current].description;
  speechLayoutDirty=true;
 }
+function cardScreenRect(index){
+ const card=cards[index],mesh=card?.mesh;
+ if(!mesh||!camera||!card.ready)return null;
+ camera.updateMatrixWorld();mesh.updateMatrixWorld();
+ const corners=[[-.46,-.615],[.46,-.615],[-.46,.615],[.46,.615]].map(([x,y])=>{
+  const point=new T.Vector3(x,y,0).applyMatrix4(mesh.matrixWorld).project(camera);
+  return {x:(point.x+1)*innerWidth/2,y:(1-point.y)*innerHeight/2};
+ });
+ const left=Math.min(...corners.map(p=>p.x)),right=Math.max(...corners.map(p=>p.x));
+ const top=Math.min(...corners.map(p=>p.y)),bottom=Math.max(...corners.map(p=>p.y));
+ if(!Number.isFinite(left+right+top+bottom)||right-left<2||bottom-top<2)return null;
+ return {left,top,width:right-left,height:bottom-top};
+}
+function animateDetail(opening,index,source){
+ if(reduce.matches||!source){if(!opening)finishClosingWork();return}
+ const media=$('#work-video').hidden?$('#work-image'):$('#work-video');
+ const target=media.getBoundingClientRect();
+ if(target.width<2||target.height<2){if(!opening)finishClosingWork();return}
+ const image=document.createElement('img');
+ image.className='work-transition-image';image.src=works[index].image;image.alt='';image.setAttribute('aria-hidden','true');
+ Object.assign(image.style,{left:`${source.left}px`,top:`${source.top}px`,width:`${source.width}px`,height:`${source.height}px`});
+ if(!opening)image.style.transform=`translate(${target.left-source.left}px,${target.top-source.top}px) scale(${target.width/source.width},${target.height/source.height})`;
+ document.body.append(image);media.style.visibility='hidden';detail.classList.add('is-transitioning');sphereTransition=true;
+ const options={duration:560,easing:'cubic-bezier(.22,.7,.2,1)',fill:'both'};
+ const stageAnimation=stage.animate(opening?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],options);
+ const decorations=[detail.querySelector('.work-caption'),detail.querySelector('.speech-group'),$('#guide-image'),$('#close')];
+ const ornaments=decorations.map(element=>element.animate(opening?[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}]:[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 20px'}],options));
+ detailTransition={image,animations:[stageAnimation,...ornaments]};
+ const motion=new Promise(resolve=>{
+  let started=null;
+  function move(time){
+   if(!detailTransition||detailTransition.image!==image){resolve();return}
+   if(started===null)started=time;
+   const t=Math.min(1,(time-started)/options.duration),eased=t*t*(3-2*t);
+   const movingCard=cardScreenRect(index)||source;
+   const shown=media.getBoundingClientRect();
+   const from=opening?movingCard:shown,to=opening?shown:movingCard;
+   const interpolate=key=>from[key]+(to[key]-from[key])*eased;
+   const left=interpolate('left'),top=interpolate('top');
+   image.style.transform=`translate(${left-source.left}px,${top-source.top}px) scale(${interpolate('width')/source.width},${interpolate('height')/source.height})`;
+   if(t<1)requestAnimationFrame(move);else resolve();
+  }
+  requestAnimationFrame(move);
+ });
+ Promise.allSettled([...detailTransition.animations.map(animation=>animation.finished),motion]).then(()=>{
+  if(!detailTransition||detailTransition.image!==image)return;
+  detailTransition.animations.forEach(animation=>animation.cancel());detailTransition=null;
+  image.remove();media.style.visibility='';sphereTransition=false;detail.classList.remove('is-transitioning');
+  if(!opening)finishClosingWork();
+ });
+}
 function openWork(i){
- if(i<0||i>=works.length)return;
+ if(i<0||i>=works.length||detailTransition)return;
  const opening=current<0;
+ const source=opening?cardScreenRect(i):null;
  if(opening)lastFocus=document.activeElement;
  current=i;changePose();const w=works[i];
  detail.querySelector('.artwork').style.setProperty('--media-scale',w.displayScale||1);
@@ -142,8 +197,15 @@ function openWork(i){
  $('#work-image').src=w.image;$('#work-image').alt=`${w.title} — ${w.category}`;$('#work-title').textContent=w.title;$('#work-number').textContent=`${w.id} / ${String(works.length).padStart(2,'0')}`;
  detail.hidden=false;document.body.classList.add('viewing');backgroundNodes.forEach(e=>e.inert=true);$('#hover-label').style.opacity=0;updateSpeech();if(opening)detail.focus({preventScroll:true});
  history.replaceState(null,'',`#${w.id}`);startPoses();
+ if(opening)animateDetail(true,i,source);
 }
 function closeWork(){
+ if(current<0||detailTransition)return;
+ const source=cardScreenRect(current);
+ if(!reduce.matches&&source){animateDetail(false,current,source);return}
+ finishClosingWork();
+}
+function finishClosingWork(){
  cancelWorkAnimation();stopPoses();$('#work-video').pause();current=-1;detail.hidden=true;document.body.classList.remove('viewing');backgroundNodes.forEach(e=>e.inert=false);setPose(0);
  history.replaceState(null,'',location.pathname);(lastFocus?.isConnected?lastFocus:$('#spin')).focus();
 }
@@ -166,6 +228,19 @@ function fallback(){
 }
 function resize(){
  measureSubtitle();speechLayoutDirty=true;const w=innerWidth,h=innerHeight;renderer.setSize(w,h);renderer.setPixelRatio(Math.min(devicePixelRatio,2));camera.aspect=w/h;camera.position.z=w<700?17.5:12.5;camera.updateProjectionMatrix();
+ centerMobileScene();
+}
+function centerMobileScene(){
+ if(!camera||innerWidth>=700){mobileSceneOffsetY=0;return}
+ const titleBottom=$('.page-title').getBoundingClientRect().bottom;
+ const controlTop=$('#spin').getBoundingClientRect().top;
+ if(controlTop<=titleBottom){mobileSceneOffsetY=0;return}
+ camera.updateMatrixWorld();
+ const origin=new T.Vector3(0,0,0).project(camera);
+ const currentCenter=(1-origin.y)*innerHeight/2;
+ const targetCenter=(titleBottom+controlTop)/2;
+ const worldHeight=2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.position.z;
+ mobileSceneOffsetY=-(targetCenter-currentCenter)*worldHeight/innerHeight;
 }
 function hit(e){pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObjects(cards.map(c=>c.mesh))[0]?.object.userData.index??-1}
 try{
@@ -186,6 +261,8 @@ try{
  loader.load(w.image,texture=>{texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());material.map=texture;material.needsUpdate=true;mesh.scale.set((texture.image.width/texture.image.height)/(.7466667)*(w.displayScale||1),w.displayScale||1,1);card.ready=true},undefined,()=>{card.ready=false;$('#instruction').textContent='Не все работы загрузились. Обновите страницу.'});
  });
  resize();addEventListener('resize',resize);
+ if(window.ResizeObserver){const observer=new ResizeObserver(centerMobileScene);observer.observe($('.page-title'));observer.observe($('#spin'))}
+ document.fonts?.ready.then(centerMobileScene);
  stage.addEventListener('pointerdown',e=>{if(current>=0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};stage.setPointerCapture(e.pointerId)});
  stage.addEventListener('pointermove',e=>{
  if(current>=0)return;
@@ -198,25 +275,28 @@ try{
  function render(ms){
  frame=requestAnimationFrame(render);const dt=Math.min((ms-previous)/1000,.04);previous=ms;
  if(document.hidden)return;
- if(!paused&&!drag&&current<0)yaw+=dt*.12;
+ if(!paused&&!drag)yaw+=dt*.12;
  const mobile=innerWidth<700,aspect=innerWidth/innerHeight;
  cards.forEach((c,i)=>{
  const v=c.base.clone();v.applyAxisAngle(new T.Vector3(0,1,0),yaw);v.applyAxisAngle(new T.Vector3(1,0,0),pitch);
  if(mobile)v.multiplyScalar(.79);
+ if(mobile)v.y+=mobileSceneOffsetY;
  c.mesh.position.copy(v);c.mesh.quaternion.copy(camera.quaternion);
 
- c.mesh.visible=c.ready&&current<0;
+ c.mesh.visible=c.ready&&(current<0||sphereTransition)&&(!sphereTransition||i!==current);
  });
  // Convert viewport proportions to the camera's world units so the guide sits beside the dialog.
  const halfH=Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.position.z;
  const x=mobile?-halfH*aspect*.61:halfH*aspect*.62;
  destination.set(x,mobile?-halfH*.66:-halfH*.58,1);
- avatar.root.position.copy(current>=0?destination:new T.Vector3(0,mobile?-1.26:-1.35,.65));
- const scale=mobile?(current>=0?.61:.9):(current>=0?.97:1);avatar.root.scale.setScalar(scale*1.1);
+ const sphereView=current<0||sphereTransition;
+ avatar.root.position.copy(!sphereView?destination:new T.Vector3(0,mobile?-1.26:-1.35,.65));
+ if(mobile&&sphereView)avatar.root.position.y+=mobileSceneOffsetY;
+ const scale=mobile?(!sphereView?.61:.9):(!sphereView?.97:1);avatar.root.scale.setScalar(scale*1.1);
  avatar.root.rotation.y=-.13;
  
  
- avatar.root.visible=current<0;
+ avatar.root.visible=sphereView;
  if(speechLayoutDirty){camera.updateMatrixWorld();if(current>=0)positionGuide();positionSpeechTail();speechLayoutDirty=false}
  updateSubtitle(ms);
  renderer.render(scene,camera);

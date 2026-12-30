@@ -114,6 +114,8 @@
 
 /* Empty space dismisses the viewer; media keeps its original aspect ratio. */
 #detail{pointer-events:auto}
+#detail.is-transitioning{background:transparent!important}
+.work-transition-image{position:fixed;z-index:100;display:block;max-width:none;object-fit:fill;transform-origin:top left;pointer-events:none;will-change:transform}
 .artwork img,.artwork video{transform:scale(var(--media-scale,1));transform-origin:center}
 #guide-image{pointer-events:auto}
 
