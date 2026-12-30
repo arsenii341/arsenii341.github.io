@@ -165,3 +165,11 @@ a:focus-visible,button:focus-visible,.music-panel button:focus-visible,.music-se
 .home .music{position:fixed;top:calc(var(--home-music-center,50%) - 21px);right:var(--edge);margin:0;z-index:8}
 .home .music-panel{position:fixed;top:var(--home-music-center,50%);right:calc(var(--edge) + 52px);width:min(400px,calc(100vw - 2 * var(--edge) - 52px));transform:translateY(-50%);max-height:calc(100dvh - 2 * var(--edge))}
 @media(max-width:767px){.home .music{position:absolute;top:auto;right:var(--edge);bottom:var(--home-control-gap);margin:0}.home .music-panel:not([hidden]){top:auto;left:50%;right:auto;width:calc(100vw - 2 * var(--edge));transform:translateX(-50%);max-height:calc(100dvh - 180px)}}
+@media(max-width:767px){
+ .home .music-panel:not([hidden])>.music-panel-heading,
+ .home .music-panel:not([hidden])>.music-selection,
+ .home .music-panel:not([hidden])>.music-timeline,
+ .home .music-panel:not([hidden])>.music-transport,
+ .home .music-panel:not([hidden])>.music-source{flex-shrink:0}
+ .home .music-panel .music-track-list{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+}

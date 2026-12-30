@@ -126,3 +126,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#080808}
  body:not(.is-home) .mini-reopen{top:6.575vw;right:var(--edge);bottom:auto}
  body:not(.is-home) .mini-player{top:calc(6.575vw + 50px);right:var(--edge);bottom:auto}
 }
+
+/* Let the playlist scroll only when it cannot fit in the available height. */
+@media(max-width:767px){
+ .music-panel:not([hidden])>.music-panel-heading,
+ .music-panel:not([hidden])>.music-selection,
+ .music-panel:not([hidden])>.music-timeline,
+ .music-panel:not([hidden])>.music-transport,
+ .music-panel:not([hidden])>.music-source{flex-shrink:0}
+ .music-panel .music-track-list{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+ .music-panel .music-track-list .music-track{padding-right:132px}
+}

@@ -2,7 +2,7 @@
   const embedded = window.parent !== window;
   if (!embedded) {
     const route = location.pathname + location.search + location.hash;
-    location.replace('/app/?v=202612-home-return-fix&route=' + encodeURIComponent(route));
+    location.replace('/app/?v=202612-mobile-fixes&route=' + encodeURIComponent(route));
     return;
   }
 
